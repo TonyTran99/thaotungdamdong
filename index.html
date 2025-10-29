@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Tay Tương Tác: Tâm Lý Đám Đông</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Warm Amber & Stone -->
+    <!-- Application Structure Plan: Ứng dụng SPA được thiết kế như một "Trình khám phá Nguyên tắc". Thay vì một báo cáo tuyến tính, 7 nguyên tắc tạo thành điều hướng cốt lõi. Người dùng chọn một nguyên tắc, ứng dụng sẽ tự động tải ba góc nhìn riêng biệt (Lãnh đạo có đạo đức, Cảnh báo Thao túng, Minh họa bằng Ngụ ngôn) vào một giao diện tab. Cấu trúc chủ-chi tiết (master-detail) này cho phép so sánh trực tiếp và nghiên cứu tập trung, mang tính tương tác và thân thiện với người dùng hơn là đọc ba tài liệu riêng biệt. Ứng dụng kết thúc bằng một bảng so sánh trực tiếp (Dẫn dắt vs. Thao túng) và các chiến lược tự vệ có thể hành động, tổng hợp các điểm chính từ cả ba văn bản nguồn. -->
+    <!-- Visualization & Content Choices: 1. Nội dung chính (7 Nguyên tắc, 3 góc nhìn): Mục tiêu: Khám phá/So sánh. Phương pháp: Giao diện Master-Detail điều khiển bằng JS với các Tab. Tương tác: Người dùng nhấp vào một nguyên tắc để tải 3 góc nhìn của nó; nhấp vào một tab để chuyển góc nhìn. Lý do: Cấu trúc phi tuyến tính này là cách logic nhất để tổng hợp ba tài liệu, tránh lặp lại. (Vanilla JS). 2. So sánh (Dẫn dắt vs. Thao túng): Mục tiêu: So sánh. Phương pháp: Bảng HTML/Tailwind được tạo kiểu. Tương tác: Không (tĩnh). Lý do: Dữ liệu nguồn là một bảng so sánh định tính, và đây là cách rõ ràng, trực tiếp nhất để trình bày. Biểu đồ sẽ bị gượng ép và kém rõ ràng hơn. (HTML/Tailwind). 3. Chiến lược Tự vệ: Mục tiêu: Thông báo/Hành động. Phương pháp: Danh sách HTML được tạo kiểu. Tương tác: Không (tĩnh). Lý do: Một danh sách có thể quét nhanh là tốt nhất cho lời khuyên có thể hành động. (HTML/Tailwind). -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-btn {
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            border-bottom-color: #d97706; /* amber-600 */
+            color: #d97706; /* amber-600 */
+            font-weight: 600;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-stone-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+        
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-bold text-amber-800 mb-4">Sổ Tay Tương Tác: Tâm Lý Đám Đông</h1>
+            <p class="text-lg md:text-xl text-stone-700 max-w-3xl mx-auto">
+                Khám phá 7 nguyên tắc chi phối tâm lý tập thể từ ba góc nhìn: <span class="font-semibold text-amber-700">Lãnh đạo</span>, <span class="font-semibold text-red-700">Thao túng</span>, và <span class="font-semibold text-blue-700">Minh họa thực tế</span>.
+            </p>
+        </header>
+
+        <section id="explorer" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-amber-800 mb-6 text-center">Khám phá 7 Nguyên tắc Cốt lõi</h2>
+            <p class="text-center text-stone-600 mb-8">Nhấp vào một nguyên tắc bên dưới để xem phân tích chi tiết từ ba góc độ.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <button data-id="p1" class="principle-btn text-left p-4 bg-white rounded-lg shadow-md hover:shadow-lg hover:bg-amber-100 transition duration-300 ease-in-out">
+                    <span class="block text-xs font-semibold text-amber-600">NGUYÊN TẮC 1</span>
+                    <span class="block text-lg font-semibold text-stone-900">Cảm xúc lấn át Lý trí</span>
+                </button>
+                <button data-id="p2" class="principle-btn text-left p-4 bg-white rounded-lg shadow-md hover:shadow-lg hover:bg-amber-100 transition duration-300 ease-in-out">
+                    <span class="block text-xs font-semibold text-amber-600">NGUYÊN TẮC 2</span>
+                    <span class="block text-lg font-semibold text-stone-900">Sự lặp lại tạo ra Niềm tin</span>
+                </button>
+                <button data-id="p3" class="principle-btn text-left p-4 bg-white rounded-lg shadow-md hover:shadow-lg hover:bg-amber-100 transition duration-300 ease-in-out">
+                    <span class="block text-xs font-semibold text-amber-600">NGUYÊN TẮC 3</span>
+                    <span class="block text-lg font-semibold text-stone-900">Biểu tượng Hình ảnh át đi Lời nói</span>
+                </button>
+                <button data-id="p4" class="principle-btn text-left p-4 bg-white rounded-lg shadow-md hover:shadow-lg hover:bg-amber-100 transition duration-300 ease-in-out">
+                    <span class="block text-xs font-semibold text-amber-600">NGUYÊN TẮC 4</span>
+                    <span class="block text-lg font-semibold text-stone-900">Uy tín làm tê liệt Phán đoán</span>
+                </button>
+                <button data-id="p5" class="principle-btn text-left p-4 bg-white rounded-lg shadow-md hover:shadow-lg hover:bg-amber-100 transition duration-300 ease-in-out">
+                    <span class="block text-xs font-semibold text-amber-600">NGUYÊN TẮC 5</span>
+                    <span class="block text-lg font-semibold text-stone-900">Lãnh đạo định hình Ý chí</span>
+                </button>
+                <button data-id="p6" class="principle-btn text-left p-4 bg-white rounded-lg shadow-md hover:shadow-lg hover:bg-amber-100 transition duration-300 ease-in-out">
+                    <span class="block text-xs font-semibold text-amber-600">NGUYÊN TẮC 6</span>
+                    <span class="block text-lg font-semibold text-stone-900">Sự chắc chắn Tuyệt đối</span>
+                </button>
+                <button data-id="p7" class="principle-btn text-left p-4 bg-white rounded-lg shadow-md hover:shadow-lg hover:bg-amber-100 transition duration-300 ease-in-out">
+                    <span class="block text-xs font-semibold text-amber-600">NGUYÊN TẮC 7</span>
+                    <span class="block text-lg font-semibold text-stone-900">Ảo tưởng quyến rũ hơn Sự thật</span>
+                </button>
+            </div>
+
+            <div id="dynamic-content-wrapper" class="mt-8" style="display: none;">
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 id="principle-title" class="text-2xl font-bold text-amber-800 mb-5"></h3>
+                    
+                    <div class="border-b border-stone-200 mb-6">
+                        <nav class="flex -mb-px space-x-6">
+                            <button data-tab="leadership" class="tab-btn py-4 px-1 border-b-2 border-transparent text-stone-500 hover:text-amber-600 hover:border-amber-600">
+                                <span class="text-lg">📈</span> Ứng dụng Lãnh đạo
+                            </button>
+                            <button data-tab="manipulation" class="tab-btn py-4 px-1 border-b-2 border-transparent text-stone-500 hover:text-red-600 hover:border-red-600">
+                                <span class="text-lg">⚠️</span> Nhận diện Thao túng
+                            </button>
+                            <button data-tab="fable" class="tab-btn py-4 px-1 border-b-2 border-transparent text-stone-500 hover:text-blue-600 hover:border-blue-600">
+                                <span class="text-lg">📖</span> Minh họa Thực tế
+                            </button>
+                        </nav>
+                    </div>
+
+                    <div id="tab-content">
+                        <div id="tab-leadership" class="tab-content space-y-4 prose max-w-none"></div>
+                        <div id="tab-manipulation" class="tab-content space-y-4 prose max-w-none"></div>
+                        <div id="tab-fable" class="tab-content space-y-4 prose max-w-none"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-amber-800 mb-6 text-center">Ranh giới: Dẫn dắt và Thao túng</h2>
+            <p class="text-center text-stone-600 mb-8 max-w-3xl mx-auto">
+                Việc hiểu sâu sắc tâm lý đám đông trao cho nhà lãnh đạo một quyền lực to lớn, và đi kèm với đó là một trách nhiệm đạo đức nặng nề. Ranh giới giữa việc dẫn dắt một cách truyền cảm hứng và việc thao túng một cách vị kỷ là vô cùng mong manh.
+            </p>
+            
+            <div class="overflow-x-auto bg-white rounded-lg shadow-md">
+                <table class="w-full min-w-max text-left">
+                    <thead class="border-b bg-stone-50">
+                        <tr>
+                            <th class="p-4 text-sm font-semibold text-stone-600">Nguyên Tắc</th>
+                            <th class="p-4 text-sm font-semibold text-green-700">✅ Dẫn dắt (Ứng dụng có đạo đức)</th>
+                            <th class="p-4 text-sm font-semibold text-red-700">❌ Thao túng (Lạm dụng quyền lực)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b">
+                            <td class="p-4 font-semibold text-stone-800">Cảm xúc</td>
+                            <td class="p-4 text-stone-700">Khơi dậy niềm tự hào, sự đoàn kết và cảm hứng để đạt mục tiêu chung.</td>
+                            <td class="p-4 text-stone-700">Kích động sự sợ hãi, giận dữ, hoặc ghen tị để chia rẽ và kiểm soát.</td>
+                        </tr>
+                        <tr class="border-b bg-stone-50">
+                            <td class="p-4 font-semibold text-stone-800">Lặp lại</td>
+                            <td class="p-4 text-stone-700">Củng cố các giá trị tích cực và tầm nhìn chung của tổ chức.</td>
+                            <td class="p-4 text-stone-700">Lặp lại thông tin sai lệch hoặc những lời buộc tội vô căn cứ để tạo ra một "sự thật" giả.</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-4 font-semibold text-stone-800">Uy thế</td>
+                            <td class="p-4 text-stone-700">Xây dựng uy tín dựa trên năng lực, sự chính trực và thành quả thực tế.</td>
+                            <td class="p-4 text-stone-700">Sử dụng chức danh và quyền lực để dập tắt những ý kiến trái chiều và yêu cầu sự phục tùng mù quáng.</td>
+                        </tr>
+                        <tr class="bg-stone-50">
+                            <td class="p-4 font-semibold text-stone-800">Tầm nhìn</td>
+                            <td class="p-4 text-stone-700">Vẽ ra một tương lai tươi sáng, mang lại lợi ích cho cả tập thể.</td>
+                            <td class="p-4 text-stone-700">Tạo ra một "ảo ảnh" chỉ phục vụ cho lợi ích cá nhân của nhà lãnh đạo.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="defense" class="mb-12">
+            <h2 class="text-2xl md:text-3xl font-bold text-amber-800 mb-6 text-center">🛡️ Lá chắn Tự vệ: Giữ vững Lập trường</h2>
+            <p class="text-center text-stone-600 mb-8 max-w-3xl mx-auto">
+                Để không bị cuốn theo dòng chảy của đám đông, hãy rèn luyện những thói quen tư duy phản biện sau đây.
+            </p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-semibold text-amber-700 mb-3">1. Dừng lại và Hít thở sâu</h4>
+                    <p class="text-stone-700">Khi bạn cảm thấy những cảm xúc mạnh (tức giận, sợ hãi) dâng trào, hãy cho mình một khoảng lặng. Đây là cách để "hạ nhiệt" hệ thống cảm xúc và cho phép phần lý trí có thời gian quay trở lại hoạt động. Đừng hành động ngay lập tức.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-semibold text-amber-700 mb-3">2. Chất vấn Nguồn tin & Yêu cầu Bằng chứng</h4>
+                    <p class="text-stone-700">Hãy tập thói quen của một nhà báo. Khi nghe một tuyên bố, hãy tự hỏi: Bằng chứng nào hỗ trợ cho điều đó? Nguồn tin có đáng tin cậy không? Đừng mù quáng chấp nhận một thông điệp chỉ vì nó được lặp lại nhiều lần.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-xl font-semibold text-amber-700 mb-3">3. Chấp nhận sự phức tạp</h4>
+                    <p class="text-stone-700">Hãy nhận thức rằng hầu hết các vấn đề đều không đơn giản là "đen và trắng". Hãy tìm kiếm những góc nhìn khác, lắng nghe ý kiến trái chiều, và chấp nhận rằng một vấn đề có thể có nhiều sắc thái. Tránh rơi vào bẫy của những ý tưởng tuyệt đối.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 pt-8 border-t border-stone-300">
+            <p class="text-stone-600">
+                Lãnh đạo là một nghệ thuật về tâm lý, không chỉ là quản lý. Quyền lực gây ảnh hưởng phải luôn đi đôi với trách nhiệm và sự chính trực.
+            </p>
+            <p class="text-sm text-stone-500 mt-2">
+                Dựa trên các nguyên tắc từ "The Crowd: A Study of the Popular Mind" của Gustave Le Bon.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        const principlesData = {
+            'p1': {
+                title: 'Nguyên tắc 1: Cảm xúc lấn át Lý trí',
+                leadership: `
+                    <p>Trong một môi trường tập thể, các quyết định và hành động thường chịu ảnh hưởng sâu sắc bởi cảm xúc chung hơn là các phân tích logic thuần túy.</p>
+                    <p class="font-semibold">Hướng dẫn ứng dụng:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Khơi gợi sự phấn khích:</strong> Khi ra mắt một dự án mới, hãy tập trung vào tầm nhìn và tác động đầy cảm hứng mà nó sẽ tạo ra, thay vì chỉ trình bày các con số và dữ liệu khô khan.</li>
+                        <li><strong>Tạo dựng niềm tự hào:</strong> Khi ăn mừng thành công, hãy nhấn mạnh nỗ lực và tinh thần đồng đội đã làm nên chiến thắng để củng cố bản sắc và sự gắn kết của cả nhóm.</li>
+                    </ul>
+                `,
+                manipulation: `
+                    <p>Trong một đám đông, lý trí cá nhân bị suy giảm và nhường chỗ cho cảm xúc tập thể. Những cảm xúc mạnh như sợ hãi, tức giận, và phấn khích lan truyền như một cơn cháy rừng, lấn át hoàn toàn các lập luận logic.</p>
+                    <p class="font-semibold">Cách nhận biết:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Các thông điệp tập trung vào việc khơi gợi <strong>sự sợ hãi</strong> ("Nếu không làm X, điều tồi tệ Y sẽ xảy ra!") hoặc <strong>tức giận</strong> ("Họ đã lấy đi những gì thuộc về chúng ta!").</li>
+                        <li>Sử dụng những lời kêu gọi gây sốc, kịch tính, hoặc những câu chuyện cảm động thay vì phân tích vấn đề một cách khách quan.</li>
+                    </ul>
+                `,
+                fable: `
+                    <p>Kael không nói về kỹ thuật canh tác hay thời tiết. Thay vào đó, hắn khơi dậy những cảm xúc nguyên thủy nhất.</p>
+                    <p>Hắn nói về một <strong>nỗi sợ hãi mơ hồ</strong>, một "mối đe dọa vô hình" đang âm thầm phá hoại sự bình yên của họ. Hắn gieo vào lòng họ sự <strong>tức giận</strong>, đổ lỗi cho một nguyên nhân mà không ai có thể kiểm chứng.</p>
+                `
+            },
+            'p2': {
+                title: 'Nguyên tắc 2: Sức Mạnh Của Sự Lặp Lại',
+                leadership: `
+                    <p>Việc lặp lại một thông điệp đơn giản và nhất quán là phương pháp hiệu quả để khắc sâu thông điệp đó vào tiềm thức của một tập thể. Việc củng cố liên tục các ý tưởng cốt lõi sẽ biến chúng thành một phần niềm tin chung.</p>
+                    <p class="font-semibold">Hướng dẫn ứng dụng:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Củng cố Giá trị Cốt lõi:</strong> Lặp lại sứ mệnh và giá trị của công ty trong các cuộc họp, email, và các ấn phẩm nội bộ để đảm bảo chúng trở thành kim chỉ nam cho mọi hành động.</li>
+                        <li><strong>Dẫn dắt Sự thay đổi:</strong> Trong giai đoạn chuyển đổi, hãy liên tục nhắc lại lý do và lợi ích của sự thay đổi để vượt qua sự kháng cự ban đầu.</li>
+                    </ul>
+                `,
+                manipulation: `
+                    <p>Một thông điệp không cần phải đúng hay có bằng chứng để được tin tưởng. Chỉ cần lặp lại nó đủ nhiều lần, nó sẽ dần dần khắc sâu vào tiềm thức của đám đông và được chấp nhận như một sự thật không thể chối cãi.</p>
+                    <p class="font-semibold">Cách nhận biết:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Một khẩu hiệu (slogan) hoặc một thông điệp đơn giản được <strong>nhắc lại liên tục</strong> trên các phương tiện truyền thông, mạng xã hội.</li>
+                        <li>Các cuộc tranh luận né tránh việc đưa ra bằng chứng mới, thay vào đó chỉ tập trung vào việc lặp lại một quan điểm duy nhất.</li>
+                    </ul>
+                `,
+                fable: `
+                    <p>Hắn không đưa ra bất kỳ bằng chứng nào. Thay vào đó, hắn <strong>lặp đi lặp lại</strong> thông điệp này ở mọi nơi: trong phiên chợ, bên đống lửa, giữa những cánh đồng.</p>
+                    <p>Lời khẳng định "Mùa màng thất bát là do Dòng Sông Hắc Ám đã bị nguyền rủa!", được lặp lại không ngừng, đã ngấm dần vào mạch máu của thung lũng, biến một lời nói dối thành một "sự thật" không thể chối cãi.</p>
+                `
+            },
+            'p3': {
+                title: 'Nguyên tắc 3: Biểu Tượng Thị Giác Vượt Qua Ngôn Từ',
+                leadership: `
+                    <p>Con người có xu hướng tư duy bằng hình ảnh. Các biểu tượng thị giác mạnh mẽ thường có tác động tức thì và sâu sắc hơn những lập luận bằng lời nói.</p>
+                    <p class="font-semibold">Hướng dẫn ứng dụng:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Logo và Nhận diện Thương hiệu:</strong> Đảm bảo logo và hình ảnh công ty nhất quán, chuyên nghiệp và truyền tải đúng thông điệp.</li>
+                        <li><strong>Không gian làm việc:</strong> Cách bài trí văn phòng cũng là một biểu tượng về văn hóa và giá trị của công ty (sáng tạo, kỷ luật, hợp tác).</li>
+                        <li><strong>Phong thái cá nhân:</strong> Cách ăn mặc và phong thái của nhà lãnh đạo cũng là một biểu tượng trực quan về sự tự tin và chuyên nghiệp.</li>
+                    </ul>
+                `,
+                manipulation: `
+                    <p>Đám đông không suy nghĩ bằng các khái niệm trừu tượng. Thay vào đó, họ phản ứng mạnh mẽ với các hình ảnh, biểu tượng và những câu chuyện trực quan. Một hình ảnh gây ấn tượng mạnh có sức mạnh hơn hàng ngàn lời nói.</p>
+                    <p class="font-semibold">Cách nhận biết:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Sử dụng cờ, logo, đồng phục, hoặc các <strong>hình ảnh mang tính biểu tượng</strong> mạnh mẽ để tạo ra cảm giác đoàn kết và truyền tải thông điệp tức thì.</li>
+                        <li>Các chiến dịch truyền thông tập trung vào những hình ảnh hoặc video gây cảm xúc mạnh thay vì các văn bản giải thích chi tiết.</li>
+                    </ul>
+                `,
+                fable: `
+                    <p>Để củng cố cho lời nói của mình, Kael tạo ra một <strong>biểu tượng trực quan</strong> đầy ám ảnh.</p>
+                    <p>Hắn đi dọc Dòng Sông Hắc Ám và khắc lên những tảng đá một hình ảnh đơn giản: một <strong>Con Mắt Cảnh Giác</strong>. Biểu tượng này không cần lời giải thích, nó tác động thẳng vào trí tưởng tượng của người dân, trở thành hiện thân cho "lời nguyền".</p>
+                `
+            },
+            'p4': {
+                title: 'Nguyên tắc 4: Uy Thế Làm Tê Liệt Sự Phán Xét',
+                leadership: `
+                    <p>Khi một nhà lãnh đạo đã thiết lập được sự tín nhiệm vững chắc, đội nhóm sẽ có xu hướng giảm bớt sự hoài nghi và cởi mở hơn trong việc tiếp nhận các ý tưởng mới. Uy thế được xây dựng trên năng lực và sự chính trực.</p>
+                    <p class="font-semibold">Hướng dẫn ứng dụng (xây dựng uy thế có đạo đức):</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Thể hiện Chuyên môn:</strong> Viết bài chia sẻ chuyên ngành, phát biểu tại các hội thảo, đạt được các chứng chỉ uy tín.</li>
+                        <li><strong>Gắn với Thành công:</strong> Liên tục chia sẻ và ăn mừng các thành tựu của đội nhóm và công ty.</li>
+                        <li><strong>Sự công nhận từ bên ngoài:</strong> Các giải thưởng, bài báo tích cực, hoặc lời chứng thực từ các đối tác lớn.</li>
+                    </ul>
+                `,
+                manipulation: `
+                    <p>Khi một cá nhân, một tổ chức, hay một ý tưởng được gắn mác "uy tín", đám đông sẽ có xu hướng ngừng tư duy phản biện. Uy tín hoạt động như một lớp màn che mờ thực tế, khiến đám đông chấp nhận các tuyên bố một cách mù quáng.</p>
+                    <p class="font-semibold">Cách nhận biết:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Một người có chức danh hoặc địa vị lớn (chuyên gia, lãnh đạo, người nổi tiếng) phát biểu và ý kiến của họ được coi là chân lý ngay lập tức.</li>
+                        <li>Trích dẫn tên một tổ chức nổi tiếng để dập tắt mọi sự hoài nghi hay tranh luận.</li>
+                    </ul>
+                `,
+                fable: `
+                    <p>Một vài trưởng lão trong làng, những người vẫn còn giữ được chút lý trí, đã cố gắng chất vấn hắn. Nhưng Kael không tranh luận. Hắn chỉ im lặng, lắc đầu với vẻ thất vọng.</p>
+                    <p>Ngay lập tức, đám đông diễn giải tín hiệu đó. Những tiếng xì xào nổi lên, rồi biến thành những lời chế nhạo nhắm vào vị trưởng lão. <strong>Uy tín</strong> mà Kael đã tạo dựng—với tư cách là người "thấy được sự thật"—đã làm <strong>tê liệt hoàn toàn khả năng phán xét</strong> của đám đông.</p>
+                `
+            },
+            'p5': {
+                title: 'Nguyên tắc 5: Nhà Lãnh Đạo Nhào Nặn Ý Chí Đám Đông',
+                leadership: `
+                    <p>Một nhà lãnh đạo hiệu quả không áp đặt ý chí của mình lên đội nhóm. Thay vào đó, họ lắng nghe để thấu hiểu, sau đó trở thành người phát ngôn cho những khát vọng chung, khuếch đại chúng và tập trung năng lượng của cả nhóm vào một mục tiêu thống nhất.</p>
+                    <p class="font-semibold">Hướng dẫn ứng dụng:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Lắng nghe và Thấu cảm:</strong> Hiểu rõ những mong muốn, nỗi lo và khát vọng của nhân viên để nắm bắt được mạch đập của tổ chức.</li>
+                        <li><strong>Trở thành "Người phát ngôn":</strong> Diễn đạt những cảm xúc và mong muốn đó thành một mục tiêu chung, khiến mọi người cảm thấy được lắng nghe và đại diện.</li>
+                    </ul>
+                `,
+                manipulation: `
+                    <p>Đám đông tự nó chỉ là một nguồn năng lượng hỗn loạn. Chính nhà lãnh đạo là người định hình và tập trung nguồn năng lượng đó vào một mục tiêu cụ thể. Họ là hiện thân và khuếch đại những cảm xúc và mong muốn của đám đông.</p>
+                    <p class="font-semibold">Cách nhận biết:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Một nhà lãnh đạo phát biểu một cách đầy cảm xúc, nói lên chính xác những gì đám đông đang cảm thấy nhưng chưa thể diễn đạt thành lời.</li>
+                        <li>Hành động của đám đông được tập trung và định hướng hoàn toàn bởi lời kêu gọi của một cá nhân duy nhất.</li>
+                    </ul>
+                `,
+                fable: `
+                    <p>Kael giờ đây không chỉ là người dẫn dắt, hắn đã <strong>trở thành hiện thân cho ý chí</strong>, nỗi sợ hãi và hy vọng của cả thung lũng. Giọng nói của hắn là tiếng nói của họ.</p>
+                    <p>Trong một buổi tập trung, Kael đã tuyên bố đanh thép: "Ta cảm nhận được nỗi đau của các người! Ta là tiếng nói của các người! Ý chí của ta chính là ý chí của thung lũng này!"</p>
+                `
+            },
+            'p6': {
+                title: 'Nguyên tắc 6: Sự Hấp Dẫn Của Tính Tuyệt Đối',
+                leadership: `
+                    <p>Trong môi trường nhiều biến động, các đội nhóm thường tìm kiếm sự rõ ràng và định hướng quyết đoán. Một thông điệp đơn giản, mạnh mẽ và được truyền đạt với sự tự tin tuyệt đối sẽ có sức thuyết phục cao hơn những phân tích đa chiều, phức tạp.</p>
+                    <p class="font-semibold">Hướng dẫn ứng dụng:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Truyền đạt Quyết định:</strong> Khi đã đưa ra quyết định, hãy truyền đạt nó một cách dứt khoát và rõ ràng để tạo sự tin tưởng.</li>
+                        <li><strong>Thiết lập Tầm nhìn:</strong> Tầm nhìn của công ty phải đơn giản, mạnh mẽ và dễ nhớ (ví dụ: "đưa sản phẩm X đến tay mọi gia đình").</li>
+                    </ul>
+                `,
+                manipulation: `
+                    <p>Tâm trí đám đông không có chỗ cho sự phức tạp, những sắc thái xám hay sự hoài nghi. Họ bị thu hút bởi những ý tưởng "đen-trắng" rõ ràng, những giải pháp đơn giản và những tuyên bố được đưa ra với sự quả quyết tuyệt đối.</p>
+                    <p class="font-semibold">Cách nhận biết:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Các thông điệp được trình bày dưới dạng <strong>"hoặc là phe ta, hoặc là phe địch"</strong>, không có lựa chọn trung gian.</li>
+                        <li>Những người thể hiện sự do dự, cân nhắc nhiều mặt của vấn đề bị chỉ trích hoặc gạt ra ngoài lề.</li>
+                    </ul>
+                `,
+                fable: `
+                    <p>Kael đưa ra một lời khẳng định <strong>đơn giản, tuyệt đối</strong> và không cho phép sự hoài nghi: "Mùa màng thất bát là do Dòng Sông Hắc Ám đã bị nguyền rủa!"</p>
+                    <p>Hắn không chấp nhận bất kỳ lời giải thích nào khác. Sự thật phức tạp về thời tiết, đất đai bị gạt bỏ, chỉ còn lại một sự thật tuyệt đối duy nhất mà hắn đưa ra.</p>
+                `
+            },
+            'p7': {
+                title: 'Nguyên tắc 7: Ảo Ảnh Hấp Dẫn Hơn Sự Thật',
+                leadership: `
+                    <p>Một viễn cảnh tương lai hấp dẫn thường có sức mạnh thúc đẩy lớn hơn nhiều so với việc trình bày thực tại khô khan. "Ảo ảnh" ở đây được hiểu một cách tích cực là một "tầm nhìn" đầy tham vọng.</p>
+                    <p class="font-semibold">Hướng dẫn ứng dụng:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Xây dựng Tầm nhìn cuốn hút:</strong> Thay vì chỉ nói "chúng ta cần tăng 10% doanh thu", hãy vẽ ra bức tranh "chúng ta sẽ trở thành công ty làm thay đổi cách mọi người sống/làm việc".</li>
+                        <li><strong>Tạo ra một Câu chuyện (Storytelling):</strong> Kể một câu chuyện hấp dẫn về tương lai của tổ chức, trong đó mỗi thành viên đều có một vai trò quan trọng.</li>
+                    </ul>
+                `,
+                manipulation: `
+                    <p>Đối với đám đông, cảm xúc và niềm tin quan trọng hơn sự thật khách quan. Nếu một sự thật gây khó chịu, họ sẽ sẵn sàng phớt lờ nó. Ngược lại, một lời nói dối hay một ảo tưởng hấp dẫn, phù hợp với cảm xúc của họ sẽ luôn được chào đón.</p>
+                    <p class="font-semibold">Cách nhận biết:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Các bằng chứng, dữ liệu, hoặc nghiên cứu khoa học bị phớt lờ, chế giễu hoặc công kích khi chúng đi ngược lại một niềm tin phổ biến.</li>
+                        <li>Một câu chuyện hấp dẫn (dù sai sự thật) được lan truyền rộng rãi hơn là một sự thật trần trụi, nhàm chán.</li>
+                    </ul>
+                `,
+                fable: `
+                    <p>Elara, một người hiền lành, cố gắng giải thích <strong>sự thật</strong> (rằng dòng sông chỉ có nhiều phù sa). Nhưng không một ai lắng nghe.</p>
+                    <p>Sự thật trần trụi, nhàm chán không thể so sánh được với <strong>ảo ảnh quyến rũ</strong> về một nghi lễ cứu rỗi đầy hào hùng mà Kael vẽ ra. Họ chọn tin vào ảo ảnh: ném tài sản quý giá xuống sông để "thanh tẩy" nó.</p>
+                `
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const principleButtons = document.querySelectorAll('.principle-btn');
+            const dynamicContentWrapper = document.getElementById('dynamic-content-wrapper');
+            const principleTitle = document.getElementById('principle-title');
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            const tabLeadership = document.getElementById('tab-leadership');
+            const tabManipulation = document.getElementById('tab-manipulation');
+            const tabFable = document.getElementById('tab-fable');
+
+            let activePrincipleBtn = null;
+
+            function showTab(tabId) {
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                tabButtons.forEach(button => {
+                    button.classList.remove('active');
+                });
+
+                document.getElementById(`tab-${tabId}`).classList.add('active');
+                document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+            }
+
+            principleButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const principleId = button.dataset.id;
+                    const data = principlesData[principleId];
+
+                    if (activePrincipleBtn) {
+                        activePrincipleBtn.classList.remove('bg-amber-200');
+                        activePrincipleBtn.classList.add('bg-white');
+                    }
+                    button.classList.add('bg-amber-200');
+                    button.classList.remove('bg-white');
+                    activePrincipleBtn = button;
+
+                    principleTitle.innerText = data.title;
+                    tabLeadership.innerHTML = data.leadership;
+                    tabManipulation.innerHTML = data.manipulation;
+                    tabFable.innerHTML = data.fable;
+
+                    dynamicContentWrapper.style.display = 'block';
+                    showTab('leadership'); 
+                    
+                    dynamicContentWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showTab(button.dataset.tab);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
